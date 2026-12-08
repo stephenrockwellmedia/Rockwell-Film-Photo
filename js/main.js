@@ -577,6 +577,7 @@
     { name: 'Lizzie & Brandon',file: 'Lizzie & Brandon.mp4' },
     { name: 'Corry & Caitlyn', file: 'Corry and Cat Reel.mp4' },
     { name: 'Megan & Jon',     file: 'Megan & Jon.mp4' },
+    { name: 'Natalie & Jared', file: 'Natalie & Jared.mp4' },
     { name: 'Julia & Sam',     file: 'Julia and Sam Short.mp4' },
     { name: 'Zach & Bailey',   file: 'Zach & Bailey Reel.mp4' },
     { name: 'Mariah & Troy',   file: 'Preview wedding Reel.mp4' },
@@ -703,6 +704,7 @@
   // Replace videoUrl with your Vimeo/YouTube embed URLs
   // Replace thumb with your thumbnail image URLs
   const films = [
+    { names: 'Caitlin & Dylan Sarver', location: 'Pennsylvania', r2Url: R2 + '/Wedding%20videos/Highlight%20V5.mp4' },
     { names: 'Mariah & Troy',      location: 'Oglebay, WV',    thumb: 'https://img.youtube.com/vi/_SIvkQ6wDwg/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/embed/_SIvkQ6wDwg?rel=0&modestbranding=1&showinfo=0' },
     { names: 'Julia & Sam',        location: 'Pittsburgh, PA', thumb: 'https://img.youtube.com/vi/GpSEaP6PJxA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/embed/GpSEaP6PJxA?rel=0&modestbranding=1&showinfo=0' },
     { names: 'Antonelle & Zack',   location: 'Kingsman, OH',   thumb: 'https://img.youtube.com/vi/J3gghLub5RY/hqdefault.jpg', videoUrl: 'https://www.youtube.com/embed/J3gghLub5RY?rel=0&modestbranding=1&showinfo=0' },
@@ -719,7 +721,9 @@
     const card = document.createElement('div');
     card.className = 'film-card';
     card.innerHTML = `
-      ${film.thumb
+      ${film.r2Url
+        ? `<video class="film-card-thumb" src="${film.r2Url}#t=1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>`
+        : film.thumb
         ? `<img class="film-card-thumb" src="${film.thumb}" alt="${film.names} wedding film — Pittsburgh wedding videographer Rockwell Film &amp; Photo" loading="lazy" />`
         : `<div class="thumb-placeholder">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="0.8">
@@ -735,7 +739,9 @@
         <p class="film-names">${film.names}</p>
       </div>
     `;
-    if (film.videoUrl) {
+    if (film.r2Url) {
+      card.addEventListener('click', () => openFilmVideo(film.r2Url, `${film.names} — ${film.location}`));
+    } else if (film.videoUrl) {
       card.addEventListener('click', () => openModal(film.videoUrl));
     }
     filmsGrid.appendChild(card);
@@ -744,6 +750,13 @@
   /* ── PHOTO DATA — R2 ── */
   const photoGrid = document.getElementById('photoGrid');
   const photoFiles = [
+    'DSC00057 - Sample Look.webp',
+    'DSC00234 - Sample Look.webp',
+    'DSC00841 - Sample Look.webp',
+    'DSC01245 - Sample Look.webp',
+    'DSC09849 - Sample Look.webp',
+    'DSC09934 - Sample Look.webp',
+    'DSC09974 - Sample Look.webp',
     'photos for website_343_gr5xfd.webp',
     'photos for website_6Z6A0236_f1lccr.webp',
     'photos for website_Cynthia_m1ap3d.webp',
@@ -797,6 +810,38 @@
   document.getElementById('videoModal').addEventListener('click', function(e) {
     if (e.target === this) closeModal();
   });
+
+  // Play a self-hosted (R2) film in the modal with a native video player.
+  function openFilmVideo(url, name) {
+    const modal = document.getElementById('videoModal');
+    let escHandler = null;
+    function closeFilmVideo() {
+      const v = document.getElementById('filmVideoEl');
+      if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+      modal.innerHTML = FILM_MODAL_HTML;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      if (escHandler) document.removeEventListener('keydown', escHandler);
+    }
+    modal.innerHTML = `
+      <button class="reel-close" aria-label="Close video">&times;</button>
+      <div id="filmInner" style="width:100%;max-width:1100px;margin:0 auto;padding:0 16px;">
+        <video id="filmVideoEl" controls autoplay playsinline preload="auto" style="width:100%;border-radius:4px;background:#000;"></video>
+        <p class="reel-current-name" id="filmVideoName"></p>
+      </div>
+    `;
+    document.getElementById('filmVideoName').textContent = name || '';
+    const v = document.getElementById('filmVideoEl');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    v.src = url;
+    v.load();
+    v.play().catch(() => {});
+    modal.querySelector('.reel-close').addEventListener('click', (e) => { e.stopPropagation(); closeFilmVideo(); });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeFilmVideo(); });
+    escHandler = (e) => { if (e.key === 'Escape') closeFilmVideo(); };
+    document.addEventListener('keydown', escHandler);
+  }
 
   /* ── FORM ── */
   document.getElementById('contactForm').addEventListener('submit', async function(e) {
