@@ -706,8 +706,8 @@
   const films = [
     { names: 'Mariah & Troy',      location: 'Oglebay, WV',    thumb: 'https://img.youtube.com/vi/_SIvkQ6wDwg/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/embed/_SIvkQ6wDwg?rel=0&modestbranding=1&showinfo=0' },
     { names: 'Julia & Sam',        location: 'Pittsburgh, PA', thumb: 'https://img.youtube.com/vi/GpSEaP6PJxA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/embed/GpSEaP6PJxA?rel=0&modestbranding=1&showinfo=0' },
-    { names: 'Caitlin & Dylan',    location: 'Sarver, PA',     r2Url: R2 + '/Wedding%20videos/Highlight%20V5.mp4' },
     { names: 'Antonelle & Zack',   location: 'Kingsman, OH',   thumb: 'https://img.youtube.com/vi/J3gghLub5RY/hqdefault.jpg', videoUrl: 'https://www.youtube.com/embed/J3gghLub5RY?rel=0&modestbranding=1&showinfo=0' },
+    { names: 'Caitlin & Dylan',    location: 'Sarver, PA',     r2Url: R2 + '/Wedding%20videos/Highlight%20V5.mp4' },
     { names: 'Morgan & Olivia',    location: 'Pittsburgh, PA', thumb: 'https://img.youtube.com/vi/GNssG3TAJXA/maxresdefault.jpg', videoUrl: 'https://www.youtube.com/embed/GNssG3TAJXA?rel=0&modestbranding=1&showinfo=0' },
     { names: 'Eleanor & Landon',   location: 'Oglebay, WV',    thumb: '', videoUrl: '' },
     { names: 'Paige & Frank',      location: 'Indiana, PA',    thumb: '', videoUrl: '' },
@@ -717,7 +717,7 @@
   ];
 
   const filmsGrid = document.getElementById('filmsGrid');
-  films.slice(0, 3).forEach((film, i) => {
+  films.slice(0, 4).forEach((film, i) => {
     const card = document.createElement('div');
     card.className = 'film-card';
     card.innerHTML = `
