@@ -750,6 +750,13 @@
   /* ── PHOTO DATA — R2 ── */
   const photoGrid = document.getElementById('photoGrid');
   const photoFiles = [
+    'DSC00353.webp',
+    'DSC00688.webp',
+    'DSC00848.webp',
+    'DSC00854.webp',
+    'DSC00994.webp',
+    'DSC01093.webp',
+    'DSC01098.webp',
     'DSC00057 - Sample Look.webp',
     'DSC00234 - Sample Look.webp',
     'DSC00841 - Sample Look.webp',
